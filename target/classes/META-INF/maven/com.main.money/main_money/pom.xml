@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- ★ 親に my_spring_maven を指定 -->
+  <parent>
+    <groupId>com.my.maven</groupId>
+    <artifactId>my_spring_maven</artifactId>
+    <version>0.0.1</version>
+  </parent>
+
+  <groupId>com.main.money</groupId>
+  <artifactId>main_money</artifactId>
+  <version>0.0.2</version>
+  <packaging>jar</packaging>
+  <name>main_money</name>
+  <description>Template Spring Boot application using main_money_maven</description>
+
+  <!-- このプロジェクト固有の property があればここに -->
+  <properties>
+    <java.version>21</java.version>
+    <maven.compiler.release>21</maven.compiler.release>
+    <maven-compiler-plugin.version>3.11.0</maven-compiler-plugin.version>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+    <!-- 自作モジュール -->
+    <my_util.version>0.1.0</my_util.version>
+    <my_exception.version>0.0.3</my_exception.version>
+    <my_loger.version>0.0.1</my_loger.version>
+    <my_login.version>0.2.0</my_login.version>
+    <my_fragment.version>0.1.9</my_fragment.version>
+
+    <!-- Spotless -->
+    <spotless.version>2.44.0</spotless.version>
+
+    <!-- Lombok（コンパイル時のみ必要なら残す） -->
+    <lombok.version>1.18.42</lombok.version>
+  </properties>
+
+  <!-- このプロジェクト固有で追加したい依存だけを書く（共通スタータは親で定義済み） -->
+  <dependencies>
+    <!-- 自モジュール依存 -->
+    <dependency>
+      <groupId>com.util</groupId>
+      <artifactId>my_util</artifactId>
+      <version>${my_util.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.exception</groupId>
+      <artifactId>my_exception</artifactId>
+      <version>${my_exception.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.login</groupId>
+      <artifactId>my_login</artifactId>
+      <version>${my_login.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.my.loger</groupId>
+      <artifactId>my_loger</artifactId>
+      <version>${my_loger.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.my_fragment</groupId>
+      <artifactId>my_fragment</artifactId>
+      <version>${my_fragment.version}</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- Spring Boot 起動用プラグイン（バージョンは親の spring-boot.version を利用） -->
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <version>${spring-boot.version}</version>
+      </plugin>
+      <plugin>
+        <groupId>com.diffplug.spotless</groupId>
+        <artifactId>spotless-maven-plugin</artifactId>
+        <version>2.43.0</version>
+
+        <dependencies>
+          <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.30</version>
+          </dependency>
+        </dependencies>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>
